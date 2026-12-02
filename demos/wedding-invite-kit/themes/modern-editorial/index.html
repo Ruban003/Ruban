@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — Modern Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Minimalist Cover Gate -->
+  <div id="invite-gate" class="invite-gate" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+    <div class="gate-card">
+      <p class="gate-eyebrow" data-field="hero.eyebrow"></p>
+      <h1 class="gate-monogram" data-field="couple.monogram"></h1>
+      <p class="gate-tagline" data-field="couple.tagline"></p>
+      <button id="open-invite-btn" type="button" class="editorial-btn" data-field="hero.openButtonLabel">
+        Enter Celebration
+      </button>
+    </div>
+  </div>
+
+  <button id="music-toggle-btn" type="button" class="music-pill" aria-pressed="false" hidden>
+    Play Music
+  </button>
+
+  <main class="page-shell">
+    <!-- Magazine Masthead Hero -->
+    <header class="hero-magazine">
+      <div class="hero-meta-bar">
+        <span data-field="hero.eyebrow"></span>
+        <span data-field="couple.hashtag"></span>
+      </div>
+      <h2 class="couple-names">
+        <span data-field="couple.partner1"></span>
+        <span class="amp">&amp;</span>
+        <span data-field="couple.partner2"></span>
+      </h2>
+      <p class="hero-subtitle" data-field="hero.subtitle"></p>
+      <div class="event-date-line" data-field="event.displayDate"></div>
+    </header>
+
+    <!-- Countdown -->
+    <section class="section-block section-grid" aria-labelledby="countdown-heading">
+      <div>
+        <p class="section-kicker">01 / Timeline</p>
+        <h2 id="countdown-heading" class="section-heading">The Countdown</h2>
+      </div>
+      <div>
+        <div class="countdown-grid">
+          <div class="cd-box">
+            <span id="cd-days" class="cd-num">00</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-hours" class="cd-num">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-mins" class="cd-num">00</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-secs" class="cd-num">00</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+        <p id="cd-status" class="cd-status"></p>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section-block section-grid" aria-labelledby="story-heading">
+      <div>
+        <p class="section-kicker">02 / Note</p>
+        <h2 id="story-heading" class="section-heading" data-field="story.heading">The Editorial</h2>
+      </div>
+      <p class="story-text" data-field="story.text"></p>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section-block section-grid" aria-labelledby="schedule-heading">
+      <div>
+        <p class="section-kicker">03 / Itinerary</p>
+        <h2 id="schedule-heading" class="section-heading">Weekend Events</h2>
+      </div>
+      <div id="schedule-list" class="schedule-list"></div>
+    </section>
+
+    <!-- Venue -->
+    <section class="section-block section-grid" aria-labelledby="venue-heading">
+      <div>
+        <p class="section-kicker">04 / Location</p>
+        <h2 id="venue-heading" class="section-heading">The Venue</h2>
+      </div>
+      <div>
+        <p class="venue-name" data-field="event.venueName"></p>
+        <p class="venue-city" data-field="event.city"></p>
+        <a id="venue-map-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+          Open Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section-block section-grid" aria-labelledby="gallery-heading">
+      <div>
+        <p class="section-kicker">05 / Archive</p>
+        <h2 id="gallery-heading" class="section-heading">Snapshots</h2>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section-block section-grid" aria-labelledby="rsvp-heading">
+      <div>
+        <p class="section-kicker">06 / Attendance</p>
+        <h2 id="rsvp-heading" class="section-heading">RSVP</h2>
+      </div>
+      <div>
+        <p class="rsvp-intro">
+          <span data-field="rsvp.defaultNote"></span>
+          Kindly respond by <strong data-field="rsvp.deadlineDate"></strong>.
+        </p>
+        <form id="rsvp-form" class="rsvp-form" novalidate>
+          <div class="field-group">
+            <label for="rsvp-name">Guest Full Name</label>
+            <input id="rsvp-name" type="text" placeholder="e.g. Rohan Sharma" required />
+          </div>
+          <div class="rsvp-row">
+            <div class="field-group">
+              <label for="rsvp-status">Response</label>
+              <select id="rsvp-status">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Attending Ceremony Only">Attending Ceremony Only</option>
+                <option value="Unable to Attend">Unable to Attend</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="rsvp-guests">Party Size</label>
+              <select id="rsvp-guests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="rsvp-message">Message or Dietary Note</label>
+            <textarea id="rsvp-message" rows="2" placeholder="Excited to celebrate with you!"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Confirm via WhatsApp</button>
+          <p id="rsvp-feedback" class="rsvp-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span data-field="footer.note"></span>
+      <span class="footer-credit" data-field="footer.creditText"></span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="../../shared/invite-engine.js"></script>
+</body>
+</html>

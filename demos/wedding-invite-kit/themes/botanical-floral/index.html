@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — Botanical Floral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gate-locked">
+  <!-- Botanical Gate -->
+  <div id="invite-gate" class="invite-gate" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+    <div class="gate-card">
+      <svg class="botanical-sprig" viewBox="0 0 88 48" fill="none" aria-hidden="true">
+        <path d="M12 32C26 28 36 22 44 12C52 22 62 28 76 32" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M24 27C22 18 28 14 34 19C30 24 27 26 24 27Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.1" />
+        <path d="M64 27C66 18 60 14 54 19C58 24 61 26 64 27Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.1" />
+        <circle cx="44" cy="12" r="3" fill="currentColor" />
+      </svg>
+      <p class="gate-eyebrow" data-field="hero.eyebrow"></p>
+      <h1 class="gate-monogram" data-field="couple.monogram"></h1>
+      <p class="gate-tagline" data-field="couple.tagline"></p>
+      <button id="open-invite-btn" type="button" class="garden-btn" data-field="hero.openButtonLabel">
+        Unfold Invitation
+      </button>
+    </div>
+  </div>
+
+  <button id="music-toggle-btn" type="button" class="music-pill" aria-pressed="false" hidden>
+    Play Music
+  </button>
+
+  <main class="page-shell">
+    <!-- Hero -->
+    <header class="hero-garden">
+      <svg class="hero-sprig" viewBox="0 0 96 48" fill="none" aria-hidden="true">
+        <path d="M10 34C28 30 38 22 48 10C58 22 68 30 86 34" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M26 28C23 19 30 15 36 20C32 25 29 27 26 28Z" stroke="currentColor" stroke-width="1.2" />
+        <path d="M70 28C73 19 66 15 60 20C64 25 67 27 70 28Z" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="48" cy="10" r="3" fill="currentColor" />
+      </svg>
+      <p class="eyebrow" data-field="hero.eyebrow"></p>
+      <h2 class="couple-names">
+        <span data-field="couple.partner1"></span>
+        <span class="amp">&amp;</span>
+        <span data-field="couple.partner2"></span>
+      </h2>
+      <p class="hero-subtitle" data-field="hero.subtitle"></p>
+      <div class="event-date-pill" data-field="event.displayDate"></div>
+      <p class="hashtag" data-field="couple.hashtag"></p>
+    </header>
+
+    <!-- Countdown -->
+    <section class="section-block" aria-labelledby="countdown-heading">
+      <h2 id="countdown-heading" class="section-heading">Counting Down Together</h2>
+      <div class="countdown-grid">
+        <div class="cd-box">
+          <span id="cd-days" class="cd-num">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-hours" class="cd-num">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-mins" class="cd-num">00</span>
+          <span class="cd-label">Minutes</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-secs" class="cd-num">00</span>
+          <span class="cd-label">Seconds</span>
+        </div>
+      </div>
+      <p id="cd-status" class="cd-status"></p>
+    </section>
+
+    <!-- Story -->
+    <section class="section-block" aria-labelledby="story-heading">
+      <h2 id="story-heading" class="section-heading" data-field="story.heading">How We Grew</h2>
+      <p class="story-text" data-field="story.text"></p>
+    </section>
+
+    <!-- Schedule -->
+    <section class="section-block" aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading" class="section-heading">Garden Celebrations</h2>
+      <div id="schedule-list" class="schedule-list"></div>
+    </section>
+
+    <!-- Venue -->
+    <section class="section-block venue-box" aria-labelledby="venue-heading">
+      <h2 id="venue-heading" class="section-heading">Venue &amp; Directions</h2>
+      <p class="venue-name" data-field="event.venueName"></p>
+      <p class="venue-city" data-field="event.city"></p>
+      <a id="venue-map-link" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">
+        View Estate on Map
+      </a>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section-block" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="section-heading">Moments in Bloom</h2>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section-block" aria-labelledby="rsvp-heading">
+      <h2 id="rsvp-heading" class="section-heading">RSVP</h2>
+      <p class="rsvp-intro">
+        <span data-field="rsvp.defaultNote"></span>
+        Kindly respond by <strong data-field="rsvp.deadlineDate"></strong>.
+      </p>
+      <form id="rsvp-form" class="rsvp-form" novalidate>
+        <div class="field-group">
+          <label for="rsvp-name">Your Full Name</label>
+          <input id="rsvp-name" type="text" placeholder="e.g. Nisha &amp; Arjun" required />
+        </div>
+        <div class="rsvp-row">
+          <div class="field-group">
+            <label for="rsvp-status">Attendance</label>
+            <select id="rsvp-status">
+              <option value="Joyfully Attending">Joyfully Attending</option>
+              <option value="Attending Morning Vows Only">Attending Morning Vows Only</option>
+              <option value="Unable to Attend">Unable to Attend</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="rsvp-guests">Number of Guests</label>
+            <select id="rsvp-guests">
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="rsvp-message">Blessing or Dietary Note (Optional)</label>
+          <textarea id="rsvp-message" rows="2" placeholder="Can't wait to celebrate in Coorg!"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send RSVP via WhatsApp</button>
+        <p id="rsvp-feedback" class="rsvp-feedback" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="site-footer">
+      <p data-field="footer.note"></p>
+      <p class="footer-credit" data-field="footer.creditText"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="../../shared/invite-engine.js"></script>
+</body>
+</html>

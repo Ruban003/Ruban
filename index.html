@@ -31,13 +31,13 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text-main);
             line-height: 1.6;
-            overflow-x: hidden;
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -185,9 +185,11 @@
         .ambient-glow {
             position: absolute;
             top: -120px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 900px;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 900px;
             height: 600px;
             background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(225, 29, 72, 0.08) 45%, rgba(7, 9, 14, 0) 70%);
             pointer-events: none;
@@ -196,12 +198,12 @@
             filter: blur(40px);
         }
         @keyframes ambientFloat {
-            0% { transform: translateX(-50%) translateY(0) scale(1); }
-            50% { transform: translateX(-48%) translateY(35px) scale(1.08); }
-            100% { transform: translateX(-52%) translateY(10px) scale(0.95); }
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(35px) scale(1.02); }
+            100% { transform: translateY(10px) scale(0.96); }
         }
 
-        /* Top Launch Banner with Shimmer */
+        /* Top Launch Banner (non-sticky so it never overlaps header on mobile) */
         .launch-banner {
             background: linear-gradient(90deg, #dc2626, #7c3aed, #2563eb, #dc2626);
             background-size: 300% 100%;
@@ -212,11 +214,11 @@
             font-size: 13px;
             font-weight: 700;
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 12px;
-            position: sticky;
-            top: 0;
+            gap: 10px;
+            position: relative;
             z-index: 1002;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
@@ -253,7 +255,7 @@
         /* Header Navigation */
         header {
             position: sticky;
-            top: 38px;
+            top: 0;
             z-index: 1000;
             backdrop-filter: blur(20px);
             background: rgba(7, 9, 14, 0.75);
@@ -569,11 +571,11 @@
             margin: 0 auto;
         }
 
-        /* Scroll-Driven Entrance Animations */
+        /* Scroll-Driven Entrance Animations (visible by default so sections never appear blank) */
         .reveal-item {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
             will-change: opacity, transform;
         }
         .reveal-item.revealed {
@@ -628,7 +630,7 @@
             box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(99, 102, 241, 0.15);
         }
         .work-img-wrap {
-            height: 230px;
+            aspect-ratio: 16 / 9;
             width: 100%;
             position: relative;
             overflow: hidden;
@@ -807,18 +809,16 @@
             box-shadow: 0 28px 60px rgba(99, 102, 241, 0.3);
         }
         .popular-badge {
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
+            display: inline-block;
+            margin-bottom: 14px;
             background: linear-gradient(135deg, #4f46e5, #6366f1);
             color: #fff;
-            padding: 5px 16px;
+            padding: 5px 14px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
             box-shadow: 0 4px 12px var(--primary-glow);
         }
         .pricing-card h3 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
@@ -902,6 +902,10 @@
         .direct-email-box div h4 { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
         .direct-email-box div a { color: #6ee7b7; font-weight: 700; text-decoration: none; font-size: 15px; }
 
+        .contact-info, .contact-form {
+            min-width: 0;
+            max-width: 100%;
+        }
         .contact-form {
             display: flex;
             flex-direction: column;
@@ -909,8 +913,11 @@
             position: relative;
             z-index: 2;
         }
-        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 0; }
         .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
             background: var(--surface-card);
             border: 1px solid var(--border);
             color: #fff;
@@ -996,9 +1003,58 @@
             .mouse-glow-orb, .cursor-dot, .cursor-ring { display: none !important; }
         }
 
+        /* Currency Switcher */
+        .currency-toggle {
+            display: inline-flex;
+            gap: 6px;
+            padding: 5px;
+            margin: 18px auto 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+        }
+        .currency-btn {
+            padding: 7px 18px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .currency-btn.is-active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .razorpay-strip {
+            margin-top: 28px;
+            padding: 18px 24px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+        .razorpay-strip p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
         @media (max-width: 900px) {
-            header { padding: 14px 20px; }
-            .hero h1 { font-size: 38px; }
+            header { padding: 12px 16px; gap: 10px; }
+            .header-cta { padding: 8px 14px; font-size: 12px; white-space: nowrap; }
+            .logo-sub { display: none; }
+            .hero { padding: 54px 0 48px; }
+            .hero h1 { font-size: 36px; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions a { width: 100%; text-align: center; }
             .portfolio-grid, .services-grid, .pricing-grid, .stats-grid { grid-template-columns: 1fr; }
             .pricing-card.featured { transform: none; }
             .pricing-card.featured:hover { transform: translateY(-4px); }
@@ -1015,12 +1071,11 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing">VIEW</div>
 
-    <!-- Launch Offer Top Banner -->
+    <!-- Availability Top Banner -->
     <div class="launch-banner">
-        <span class="banner-tag">SPECIAL LAUNCH OFFER</span>
-        <span><strong>BENGALURU LAUNCH SPECIAL:</strong> Full Modern Homepage Redesign for just <strong>₹2,999</strong> (Normally ₹15,000)</span>
-        <span style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 4px; font-size: 11px;">First 10 Clients Only</span>
-        <a href="#contact" class="banner-link">Claim ₹2,999 Offer &rarr;</a>
+        <span class="banner-tag">Q4 BOOKING OPEN</span>
+        <span>Taking <strong>2 client sprints</strong> for High-Converting Websites, Chrome Extensions &amp; Monthly Care Retainers</span>
+        <a href="#contact" class="banner-link">Book Free Audit &rarr;</a>
     </div>
 
     <div class="ambient-glow"></div>
@@ -1030,7 +1085,7 @@
             <img src="assets/rv-logo.svg" alt="RV Monogram" class="logo-icon">
             <div class="logo-text-wrap">
                 <span class="logo-title">Ruban Velankanni<span style="color: #e11d48;">.</span></span>
-                <span class="logo-sub">UI/UX &bull; Digital Architecture</span>
+                <span class="logo-sub">Web Systems &bull; Chrome MV3 &bull; AI</span>
             </div>
         </a>
         <nav>
@@ -1039,37 +1094,37 @@
             <a href="#pricing">Pricing</a>
             <a href="#contact">Contact</a>
         </nav>
-        <a href="#contact" class="header-cta">Get Free Redesign Mockup &rarr;</a>
+        <a href="#contact" class="header-cta">Start a Project &rarr;</a>
     </header>
 
     <main class="container">
         <!-- Hero -->
         <section class="hero">
             <div class="availability-pill">
-                <span class="pulse-dot"></span> Available for new client projects &bull; 3&ndash;5 Day Delivery
+                <span class="pulse-dot"></span> Available for Global &amp; India Sprints &bull; 3&ndash;10 Day Delivery
             </div>
-            <h1>Websites That Turn Visitors Into High-Paying Customers.</h1>
+            <h1>High-Converting Websites, AI Workflows &amp; Chrome Extensions.</h1>
             <p>
-                Hi, I'm <strong>Ruban</strong>. I design modern, clean, and minimalist UI for growing businesses. 
-                Zero clutter, generous whitespace, and engineered to drive phone calls and booked appointments.
+                Hi, I'm <strong>Ruban</strong>. I build fast, revenue-focused landing pages, custom Manifest V3 Chrome extensions,
+                and automated WhatsApp/AI booking systems—engineered for conversion and backed by ongoing monthly care retainers.
             </p>
             <div class="hero-actions">
-                <a href="#contact" class="btn-main">Claim Your ₹2,999 Redesign Concept &rarr;</a>
-                <a href="#work" class="btn-secondary">Explore Recent Work</a>
+                <a href="#pricing" class="btn-main">View Packages ($500&ndash;$1,200+) &rarr;</a>
+                <a href="#work" class="btn-secondary">Explore Live Demos</a>
             </div>
 
             <div class="stats-grid spotlight-card">
                 <div class="stat-item">
-                    <h3 data-count-target="3">3&ndash;5 Days</h3>
-                    <p>Average Project Turnaround</p>
+                    <h3>3&ndash;7 Days</h3>
+                    <p>Productized Sprint Turnaround</p>
                 </div>
                 <div class="stat-item">
-                    <h3 data-count-target="100">100%</h3>
-                    <p>Mobile-Optimized &amp; Responsive</p>
+                    <h3>Web + MV3 + AI</h3>
+                    <p>Full-Stack Execution</p>
                 </div>
                 <div class="stat-item">
-                    <h3>Figma &amp; Framer</h3>
-                    <p>Developer-Ready Assets</p>
+                    <h3>Zero Bloat</h3>
+                    <p>Mobile-First &amp; Fast Hosting</p>
                 </div>
             </div>
         </section>
@@ -1077,72 +1132,72 @@
         <!-- Featured Work -->
         <section id="work">
             <div class="section-header reveal-item">
-                <span class="section-tag">Case Studies &amp; Concepts</span>
-                <h2>Recent High-Converting Designs</h2>
-                <p>Designed for real businesses to maximize local customer inquiries and conversions.</p>
+                <span class="section-tag">Live Demos &amp; Systems</span>
+                <h2>Featured Products &amp; Client Architecture</h2>
+                <p>Click through live interactive builds—no static mockups.</p>
             </div>
 
             <div class="portfolio-grid">
-                <!-- Project 1 -->
+                <!-- Project 1: Wedding Invite Kit (Live Demo!) -->
                 <div class="work-card spotlight-card reveal-item stagger-1">
                     <div class="work-img-wrap">
-                        <span class="mockup-preview-badge">HOME SERVICES</span>
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Austin Roofing & Restoration Modern Architecture" class="work-img" loading="lazy">
+                        <span class="mockup-preview-badge">LIVE 3-THEME PRODUCT</span>
+                        <img src="assets/work-wedding-kit.png" alt="Luxury Wedding Invitation Website Kit 3 Themes" class="work-img" loading="lazy">
                         <div class="work-img-overlay"></div>
                     </div>
                     <div class="work-content">
                         <div>
-                            <h3>Austin Roofing &amp; Restoration</h3>
-                            <p>High-contrast, trustworthy landing page redesign with instant damage estimate form and tap-to-call hero.</p>
+                            <h3>Luxury Wedding Invitation Kit</h3>
+                            <p>3 interactive mobile-first wedding themes (Royal Heritage, Modern Editorial, Botanical Floral) with live name customizer, countdown, and WhatsApp RSVP.</p>
                             <div class="work-tags">
-                                <span class="work-tag">Figma</span>
-                                <span class="work-tag">Mobile First</span>
-                                <span class="work-tag">Lead Gen</span>
+                                <span class="work-tag">3 Live Themes</span>
+                                <span class="work-tag">1-File Config</span>
+                                <span class="work-tag">WhatsApp RSVP</span>
                             </div>
                         </div>
-                        <a href="#contact" class="btn-view-work">Request Case Study Demo &rarr;</a>
+                        <a href="./demos/wedding-invite-kit/index.html" target="_blank" rel="noopener noreferrer" class="btn-view-work">Launch Live 3-Theme Demo &rarr;</a>
                     </div>
                 </div>
 
-                <!-- Project 2 -->
+                <!-- Project 2: Brand & Direct-Booking Web Apps -->
                 <div class="work-card spotlight-card reveal-item stagger-2">
                     <div class="work-img-wrap">
-                        <span class="mockup-preview-badge">HEALTH &amp; WELLNESS</span>
-                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Miami Cosmetic Dental Studio" class="work-img" loading="lazy">
+                        <span class="mockup-preview-badge">DIRECT BOOKING WEB</span>
+                        <img src="assets/work-brand-web.png" alt="High-Converting Service and Brand Website Architecture" class="work-img" loading="lazy">
                         <div class="work-img-overlay"></div>
                     </div>
                     <div class="work-content">
                         <div>
-                            <h3>Miami Cosmetic Dental Studio</h3>
-                            <p>Clean, serene dental care website featuring patient smiles gallery, doctor credentials, and 1-click consultation booking.</p>
+                            <h3>Direct-Booking Service Websites</h3>
+                            <p>High-contrast brand sites for clinics, salons, and studios—replacing 20&ndash;30% aggregator fees with instant WhatsApp and Razorpay booking flows.</p>
                             <div class="work-tags">
-                                <span class="work-tag">Minimalist UI</span>
-                                <span class="work-tag">Patient Booking</span>
-                                <span class="work-tag">Responsive</span>
+                                <span class="work-tag">Mobile First</span>
+                                <span class="work-tag">WhatsApp Flow</span>
+                                <span class="work-tag">Vercel / Edge</span>
                             </div>
                         </div>
-                        <a href="#contact" class="btn-view-work">Request Case Study Demo &rarr;</a>
+                        <a href="#contact" class="btn-view-work">Request Custom Concept &rarr;</a>
                     </div>
                 </div>
 
-                <!-- Project 3 -->
+                <!-- Project 3: Chrome Extensions & AI Workflows -->
                 <div class="work-card spotlight-card reveal-item stagger-3">
                     <div class="work-img-wrap">
-                        <span class="mockup-preview-badge">LUXURY AESTHETICS</span>
-                        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Dallas Boutique Medical Spa" class="work-img" loading="lazy">
+                        <span class="mockup-preview-badge">CHROME MV3 &amp; AI</span>
+                        <img src="assets/work-chrome-ai.png" alt="Custom Chrome Extensions and AI Automation Workflows" class="work-img" loading="lazy">
                         <div class="work-img-overlay"></div>
                     </div>
                     <div class="work-content">
                         <div>
-                            <h3>Dallas Boutique Medical Spa</h3>
-                            <p>Luxury spa experience showcasing non-invasive treatments, glowing testimonials, and VIP consultation scheduler.</p>
+                            <h3>Custom Chrome Extensions &amp; AI Copilots</h3>
+                            <p>Manifest V3 sidepanel assistants, Google Sheets AI helpers, and automated lead pipelines using BYOK Gemini/OpenAI integration with zero bloat.</p>
                             <div class="work-tags">
-                                <span class="work-tag">Luxury Palette</span>
-                                <span class="work-tag">Conversion Rate</span>
-                                <span class="work-tag">Framer</span>
+                                <span class="work-tag">Manifest V3</span>
+                                <span class="work-tag">Gemini / OpenAI</span>
+                                <span class="work-tag">Automation</span>
                             </div>
                         </div>
-                        <a href="#contact" class="btn-view-work">Request Case Study Demo &rarr;</a>
+                        <a href="#contact" class="btn-view-work">Build an Extension / Tool &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -1152,8 +1207,8 @@
         <section id="services">
             <div class="section-header reveal-item">
                 <span class="section-tag">Core Expertise</span>
-                <h2>How I Help Your Business Grow</h2>
-                <p>Everything you need to launch a website that looks stunning and brings in revenue.</p>
+                <h2>What I Build &amp; Maintain</h2>
+                <p>Focused engineering sprints and recurring support designed for measurable ROI.</p>
             </div>
 
             <div class="services-grid">
@@ -1161,22 +1216,22 @@
                     <div class="service-icon">
                         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                     </div>
-                    <h3>Modern Website &amp; UI Design</h3>
-                    <p>Clean, uncluttered layouts in Figma with generous whitespace and clear typography tailored to your exact brand identity.</p>
+                    <h3>High-Converting Landing Pages</h3>
+                    <p>Mobile-first sites engineered with clean typography, sub-second load speeds, and direct WhatsApp/form lead capture that converts visitors into inquiries.</p>
                 </div>
                 <div class="service-box spotlight-card reveal-item stagger-2">
                     <div class="service-icon">
                         <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
                     </div>
-                    <h3>Mobile Responsive Perfection</h3>
-                    <p>Over 60% of web traffic is mobile. Every page is meticulously designed to load fast and look flawless on all screens.</p>
+                    <h3>Chrome Extensions &amp; AI Tools</h3>
+                    <p>Custom Manifest V3 sidepanel tools, spreadsheet copilots, and internal workflow extensions with clean permissions and BYO-API-key support.</p>
                 </div>
                 <div class="service-box spotlight-card reveal-item stagger-3">
                     <div class="service-icon">
                         <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     </div>
-                    <h3>Developer-Ready Handoff</h3>
-                    <p>Built with proper Figma Auto-Layout, organized component systems, and export-ready SVG/PNG assets so your dev team builds fast.</p>
+                    <h3>Automation &amp; Monthly Care Retainers</h3>
+                    <p>Hands-free hosting, uptime monitoring, monthly design/copy updates, SEO tweaks, and webhook/payment integrations so your site never goes stale.</p>
                 </div>
             </div>
         </section>
@@ -1185,57 +1240,62 @@
         <section id="pricing">
             <div class="section-header reveal-item">
                 <span class="section-tag">Transparent Investment</span>
-                <h2>Simple, Fixed-Price Packages</h2>
-                <p>No surprise hourly fees. Upfront pricing with fast 3 to 5 day turnarounds.</p>
+                <h2>Productized Sprints &amp; Monthly Retainers</h2>
+                <p>Fixed-scope pricing for global clients (USD) and Indian businesses (INR)—no surprise hourly billing.</p>
+                <div class="currency-toggle" role="group" aria-label="Currency toggle">
+                    <button type="button" class="currency-btn is-active" data-currency="usd">Global (USD $)</button>
+                    <button type="button" class="currency-btn" data-currency="inr">India (INR ₹)</button>
+                </div>
             </div>
 
             <div class="pricing-grid">
-                <!-- Package 1 Launch Special -->
-                <div class="pricing-card spotlight-card reveal-item stagger-1" style="border: 2px solid #ef4444; background: linear-gradient(180deg, #1f121d 0%, #0f1420 100%);">
-                    <div style="background: #ef4444; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; display: inline-block; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">LAUNCH SPECIAL (80% OFF)</div>
-                    <h3>Homepage Redesign</h3>
-                    <p>Exclusive promotional offer for local businesses to upgrade their mobile conversion rate.</p>
-                    <div class="price">₹2,999 <span style="text-decoration: line-through; color: #ef4444; margin-left: 8px; font-size: 18px;">₹15,000</span></div>
+                <!-- Package 1: Landing Page Sprint -->
+                <div class="pricing-card spotlight-card reveal-item stagger-1">
+                    <h3>Landing Page Sprint</h3>
+                    <p>High-converting single-page website built to capture calls, bookings, and leads fast.</p>
+                    <div class="price"><span class="price-val" data-usd="$500" data-inr="₹18,000" style="font-size:inherit;color:#fff;font-weight:800;font-family:'Space Grotesk',sans-serif;">$500</span> <span>/ 3&ndash;5 days</span></div>
                     <ul class="features-list">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Full Modern Homepage Redesign</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Desktop &amp; Mobile Responsive Layout</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Direct WhatsApp Click-to-Chat Flow</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Fast 3-Day Turnaround</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Export-Ready Developer Assets</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom Mobile-First Responsive Build</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> WhatsApp + Lead Form Routing</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Vercel / Cloudflare Deployment</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 2 Revision Rounds Included</li>
                     </ul>
-                    <a href="#contact" class="btn-pricing" style="background: #ef4444; border-color: #ef4444;">Claim ₹2,999 Offer Now</a>
+                    <a href="#contact" class="btn-pricing">Book Landing Sprint</a>
                 </div>
 
-                <!-- Package 2 Featured -->
+                <!-- Package 2: Full Website or Chrome Extension MVP -->
                 <div class="pricing-card spotlight-card featured reveal-item stagger-2">
-                    <div class="popular-badge">BEST VALUE</div>
-                    <h3>3-Page Core Website</h3>
-                    <p>Full redesign for Home, About Us, and Contact / Booking pages.</p>
-                    <div class="price">₹7,999 <span style="text-decoration: line-through; color: #94a3b8; margin-left: 8px; font-size: 18px;">₹25,000</span></div>
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <h3>Full Site / Extension MVP</h3>
+                    <p>Complete multi-page website OR custom Manifest V3 Chrome Extension with AI workflow.</p>
+                    <div class="price"><span class="price-val" data-usd="$1,200" data-inr="₹35,000" style="font-size:inherit;color:#fff;font-weight:800;font-family:'Space Grotesk',sans-serif;">$1,200</span> <span>/ 7&ndash;10 days</span></div>
                     <ul class="features-list">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 3 Core Pages (Home, About, Contact)</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Desktop + Mobile Layouts in Figma</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Clickable Interactive Prototype</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Mini Brand Style Guide &amp; Tokens</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 3&ndash;4 Days Delivery</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 5 Pages OR Full Chrome MV3 Extension</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AI API / Razorpay / Webhook Integration</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Speed, SEO &amp; Store-Ready Packaging</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 14 Days Post-Launch Support</li>
                     </ul>
-                    <a href="#contact" class="btn-pricing btn-featured">Select Package</a>
+                    <a href="#contact" class="btn-pricing btn-featured">Start Full Build</a>
                 </div>
 
-                <!-- Package 3 -->
+                <!-- Package 3: Monthly Care & Growth Retainer -->
                 <div class="pricing-card spotlight-card reveal-item stagger-3">
-                    <h3>Full Site Redesign</h3>
-                    <p>Complete multi-page revamp with live no-code deployment.</p>
-                    <div class="price">₹14,999 <span style="text-decoration: line-through; color: #94a3b8; margin-left: 8px; font-size: 18px;">₹45,000</span></div>
+                    <h3>Monthly Care Retainer</h3>
+                    <p>Ongoing hosting, feature updates, CRO tweaks &amp; automation upkeep on autopilot.</p>
+                    <div class="price"><span class="price-val" data-usd="$350" data-inr="₹5,000" style="font-size:inherit;color:#fff;font-weight:800;font-family:'Space Grotesk',sans-serif;">$350</span> <span>/ month</span></div>
                     <ul class="features-list">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Up to 6 Custom Pages</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Full Design System &amp; Components</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Live Framer / Webflow / Cloud Deployment</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> SEO &amp; Speed Optimization</li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unlimited Revisions until 100% happy</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Monthly Copy, Offer &amp; UI Updates</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Uptime, SSL &amp; Edge Performance Checks</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Priority Bug Fixes &amp; Small Automations</li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Cancel Anytime — Zero Lock-In</li>
                     </ul>
-                    <a href="#contact" class="btn-pricing">Select Package</a>
+                    <a href="#contact" class="btn-pricing">Lock Monthly Retainer</a>
                 </div>
+            </div>
+
+            <div class="razorpay-strip">
+                <p><strong>Ready to pay a project deposit or monthly retainer (India INR / UPI)?</strong> Instant payment via Razorpay.</p>
+                <a href="https://razorpay.me/@rubanvelankanni" target="_blank" rel="noopener noreferrer" class="header-cta">Pay via Razorpay.me &rarr;</a>
             </div>
         </section>
 
@@ -1244,10 +1304,10 @@
             <div class="contact-wrap spotlight-card reveal-item">
                 <div class="contact-info">
                     <span class="section-tag">Let's Connect</span>
-                    <h2>Ready to Upgrade Your Website?</h2>
+                    <h2>Ready to Ship Your Next System?</h2>
                     <p>
-                        Tell me a bit about your business or share your existing website URL. 
-                        I will review it and send you a <strong>free visual concept &amp; mockup</strong> within 24 hours.
+                        Tell me what you want built (landing page, Chrome extension, AI workflow, or monthly care retainer).
+                        I'll reply within 24 hours with a <strong>clear scope, timeline, and live concept</strong>.
                     </p>
                     <div class="direct-email-box">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -1260,7 +1320,7 @@
 
                 <form class="contact-form" action="https://formsubmit.co/rubanvelankanni8@gmail.com" method="POST">
                     <!-- FormSubmit Configuration -->
-                    <input type="hidden" name="_subject" value="[RUBAN-LEAD ₹2,999-SPECIAL] New Client Inquiry!">
+                    <input type="hidden" name="_subject" value="[RUBAN-PORTFOLIO] New High-Ticket Client Inquiry!">
                     <input type="hidden" name="_captcha" value="false">
                     
                     <div class="form-row-2">
@@ -1268,17 +1328,17 @@
                         <input type="email" name="email" placeholder="Your Email Address" required>
                     </div>
                     <div class="form-row-2">
-                        <input type="text" name="business" placeholder="Business Name or Niche">
+                        <input type="text" name="business" placeholder="Company or Niche">
                         <input type="url" name="website" placeholder="Current Website (if any)">
                     </div>
                     <select name="package" required>
-                        <option value="Launch Special (₹2,999 Homepage Redesign)" selected>Launch Special: Complete Homepage Redesign (₹2,999)</option>
-                        <option value="3-Page Website (₹7,999)">3-Page Core Website (₹7,999)</option>
-                        <option value="Full Redesign (₹14,999)">Full Multi-Page Redesign (₹14,999)</option>
-                        <option value="Custom Project">Custom Project / Audit Consultation</option>
+                        <option value="Landing Page Sprint ($500 / ₹18,000)" selected>Landing Page Sprint ($500 / ₹18,000)</option>
+                        <option value="Full Site or Chrome Extension MVP ($1,200 / ₹35,000)">Full Site or Chrome Extension MVP ($1,200 / ₹35,000)</option>
+                        <option value="Monthly Care & Growth Retainer ($350/mo / ₹5,000/mo)">Monthly Care &amp; Growth Retainer ($350/mo / ₹5,000/mo)</option>
+                        <option value="Custom AI Workflow / Audit">Custom AI Workflow / Consultation</option>
                     </select>
-                    <textarea name="message" placeholder="Briefly describe what you would like to build or improve..." required></textarea>
-                    <button type="submit" class="btn-send">Claim ₹2,999 Redesign Concept &rarr;</button>
+                    <textarea name="message" placeholder="Briefly describe what you want built, your deadline, or your current site..." required></textarea>
+                    <button type="submit" class="btn-send">Request Scope &amp; Concept &rarr;</button>
                 </form>
             </div>
         </section>
@@ -1490,6 +1550,23 @@
                             behavior: 'smooth'
                         });
                     }
+                });
+            });
+
+            // ==========================================
+            // 7. USD / INR Pricing Toggle
+            // ==========================================
+            const currencyBtns = document.querySelectorAll('.currency-btn');
+            const priceVals = document.querySelectorAll('.price-val');
+            currencyBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const curr = btn.getAttribute('data-currency');
+                    currencyBtns.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    priceVals.forEach(el => {
+                        const val = el.getAttribute('data-' + curr);
+                        if (val) el.textContent = val;
+                    });
                 });
             });
         });

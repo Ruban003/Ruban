@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Wedding Invitation Kit — 3-Theme Live Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141110;
+      --panel: #1f1a18;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f7f3ed;
+      --muted: #b8aea2;
+      --gold: #d4aa6a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .pill-btn.is-active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #19130c;
+    }
+    .pill-btn:hover:not(.is-active) {
+      border-color: var(--gold);
+    }
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+    .customizer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      background: #191513;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .customizer-label {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+    .customizer-bar input {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #110e0d;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      width: 145px;
+    }
+    .customizer-bar input.wide {
+      width: 210px;
+    }
+    .apply-btn {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #19130c;
+      font-weight: 700;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding: 18px 16px 32px;
+      min-height: calc(100vh - 124px);
+    }
+    .preview-frame {
+      width: 100%;
+      max-width: 1220px;
+      height: calc(100vh - 166px);
+      min-height: 620px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      transition: max-width 0.25s ease;
+    }
+    .preview-frame.is-mobile {
+      max-width: 390px;
+      border-radius: 30px;
+      border: 6px solid #2b2623;
+    }
+    @media (max-width: 640px) {
+      .divider, .viewport-toggle { display: none; }
+      .stage { padding: 10px; }
+      .preview-frame { height: calc(100vh - 180px); border-radius: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Luxury Wedding Invitation Kit (3 Themes)</h1>
+      <p>1-file config.js customization • Works offline &amp; deploys free on Vercel / Netlify / GitHub Pages</p>
+    </div>
+    <nav class="controls" aria-label="Theme switcher">
+      <button type="button" class="pill-btn theme-btn is-active" data-src="./themes/royal-heritage/index.html">1. Royal Heritage</button>
+      <button type="button" class="pill-btn theme-btn" data-src="./themes/modern-editorial/index.html">2. Modern Editorial</button>
+      <button type="button" class="pill-btn theme-btn" data-src="./themes/botanical-floral/index.html">3. Botanical Floral</button>
+      <span class="divider"></span>
+      <button type="button" class="pill-btn viewport-toggle is-active" data-mode="desktop">Desktop</button>
+      <button type="button" class="pill-btn viewport-toggle" data-mode="mobile">Mobile</button>
+      <a id="open-full-link" class="pill-btn" href="./themes/royal-heritage/index.html" target="_blank" rel="noopener noreferrer">Open Full Tab</a>
+      <span class="divider"></span>
+      <a id="buy-personal-btn" class="apply-btn" href="#checkout-modal" style="text-decoration:none;">Buy Personal (<span id="price-personal">₹799</span>)</a>
+      <a id="buy-commercial-btn" class="pill-btn" href="#checkout-modal" style="border-color:var(--gold);color:var(--gold);">Commercial (<span id="price-commercial">₹2,499</span>)</a>
+    </nav>
+  </header>
+
+  <form id="live-customizer" class="customizer-bar">
+    <span class="customizer-label">Try Your Names Live:</span>
+    <input id="cust-p1" type="text" placeholder="Partner 1 (e.g. Arjun)" aria-label="Partner 1 name" />
+    <input id="cust-p2" type="text" placeholder="Partner 2 (e.g. Divya)" aria-label="Partner 2 name" />
+    <input id="cust-date" class="wide" type="text" placeholder="Date text (e.g. 20 Feb 2027 • 10 AM)" aria-label="Display date" />
+    <input id="cust-venue" type="text" placeholder="Venue name" aria-label="Venue name" />
+    <button type="submit" class="apply-btn">Preview Live</button>
+    <button type="button" id="reset-cust-btn" class="pill-btn">Reset</button>
+  </form>
+
+  <main class="stage">
+    <iframe id="preview-frame" class="preview-frame" title="Wedding theme live preview" src="./themes/royal-heritage/index.html"></iframe>
+  </main>
+
+  <script src="./storefront-config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.STOREFRONT_CONFIG || {};
+      var pBtn = document.getElementById("buy-personal-btn");
+      var cBtn = document.getElementById("buy-commercial-btn");
+      if (cfg.personalPriceLabel) document.getElementById("price-personal").textContent = cfg.personalPriceLabel;
+      if (cfg.commercialPriceLabel) document.getElementById("price-commercial").textContent = cfg.commercialPriceLabel;
+      if (cfg.personalCheckoutUrl) {
+        pBtn.href = cfg.personalCheckoutUrl;
+        pBtn.target = "_blank";
+        pBtn.rel = "noopener noreferrer";
+      } else {
+        pBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          alert("Razorpay checkout link coming soon! Paste personalCheckoutUrl in storefront-config.js.");
+        });
+      }
+      if (cfg.commercialCheckoutUrl) {
+        cBtn.href = cfg.commercialCheckoutUrl;
+        cBtn.target = "_blank";
+        cBtn.rel = "noopener noreferrer";
+      } else {
+        cBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          alert("Razorpay checkout link coming soon! Paste commercialCheckoutUrl in storefront-config.js.");
+        });
+      }
+
+      var frame = document.getElementById("preview-frame");
+      var fullLink = document.getElementById("open-full-link");
+      var themeButtons = document.querySelectorAll(".theme-btn");
+      var vpButtons = document.querySelectorAll(".viewport-toggle");
+      var form = document.getElementById("live-customizer");
+      var resetBtn = document.getElementById("reset-cust-btn");
+      var activeBaseSrc = "./themes/royal-heritage/index.html";
+
+      function buildUrl() {
+        var params = new URLSearchParams();
+        var p1 = document.getElementById("cust-p1").value.trim();
+        var p2 = document.getElementById("cust-p2").value.trim();
+        var date = document.getElementById("cust-date").value.trim();
+        var venue = document.getElementById("cust-venue").value.trim();
+        if (p1) params.set("p1", p1);
+        if (p2) params.set("p2", p2);
+        if (date) params.set("date", date);
+        if (venue) params.set("venue", venue);
+        var qs = params.toString();
+        return qs ? activeBaseSrc + "?" + qs : activeBaseSrc;
+      }
+
+      function refreshFrame() {
+        var nextUrl = buildUrl();
+        frame.src = nextUrl;
+        fullLink.href = nextUrl;
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeBaseSrc = btn.getAttribute("data-src");
+          themeButtons.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          refreshFrame();
+        });
+      });
+
+      vpButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-mode");
+          frame.classList.toggle("is-mobile", mode === "mobile");
+          vpButtons.forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+        });
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        refreshFrame();
+      });
+
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+        refreshFrame();
+      });
+    })();
+  </script>
+</body>
+</html>
