@@ -160,8 +160,7 @@
       <button type="button" class="pill-btn viewport-toggle" data-mode="mobile">Mobile</button>
       <a id="open-full-link" class="pill-btn" href="./themes/royal-heritage/index.html" target="_blank" rel="noopener noreferrer">Open Full Tab</a>
       <span class="divider"></span>
-      <a id="buy-personal-btn" class="apply-btn" href="#checkout-modal" style="text-decoration:none;">Buy Personal (<span id="price-personal">₹799</span>)</a>
-      <a id="buy-commercial-btn" class="pill-btn" href="#checkout-modal" style="border-color:var(--gold);color:var(--gold);">Commercial (<span id="price-commercial">₹2,499</span>)</a>
+      <a class="apply-btn" href="../../#contact" style="text-decoration:none;">Book Custom Build</a>
     </nav>
   </header>
 
@@ -179,35 +178,8 @@
     <iframe id="preview-frame" class="preview-frame" title="Wedding theme live preview" src="./themes/royal-heritage/index.html"></iframe>
   </main>
 
-  <script src="./storefront-config.js"></script>
   <script>
     (function () {
-      var cfg = window.STOREFRONT_CONFIG || {};
-      var pBtn = document.getElementById("buy-personal-btn");
-      var cBtn = document.getElementById("buy-commercial-btn");
-      if (cfg.personalPriceLabel) document.getElementById("price-personal").textContent = cfg.personalPriceLabel;
-      if (cfg.commercialPriceLabel) document.getElementById("price-commercial").textContent = cfg.commercialPriceLabel;
-      if (cfg.personalCheckoutUrl) {
-        pBtn.href = cfg.personalCheckoutUrl;
-        pBtn.target = "_blank";
-        pBtn.rel = "noopener noreferrer";
-      } else {
-        pBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          alert("Razorpay checkout link coming soon! Paste personalCheckoutUrl in storefront-config.js.");
-        });
-      }
-      if (cfg.commercialCheckoutUrl) {
-        cBtn.href = cfg.commercialCheckoutUrl;
-        cBtn.target = "_blank";
-        cBtn.rel = "noopener noreferrer";
-      } else {
-        cBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          alert("Razorpay checkout link coming soon! Paste commercialCheckoutUrl in storefront-config.js.");
-        });
-      }
-
       var frame = document.getElementById("preview-frame");
       var fullLink = document.getElementById("open-full-link");
       var themeButtons = document.querySelectorAll(".theme-btn");
